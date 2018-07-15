@@ -1,7 +1,7 @@
 https://android.jlelse.eu/lessons-for-first-time-android-bluetooth-le-developers-i-learned-the-hard-way-fee07646624
 
-#Lessons for First-Time Android Bluetooth LE developers I Learned the Hard Way
-!!Background
+## Lessons for First-Time Android Bluetooth LE developers I Learned the Hard Way
+## Background
 Once there was a stable Android Bluetooth stack named BlueZ. Everyday developers built Android Bluetooth applications without major issues. Until one day, Google decided to replace it with Broadcom’s BlueDroid stack mainly because of licensing issues. Because of that, Bluetooth development on KitKat OS became a nightmare for Android Developers. Because of that, the workarounds in code made Android Bluetooth applications as fragmented as the OS itself. Until finally, the issues were fixed in Android L and the M OS. Ever since then, users of Android Bluetooth LE applications started getting an experience similar to the iOS Bluetooth LE applications.
 
 Bluetooth Low Energy development in Android
