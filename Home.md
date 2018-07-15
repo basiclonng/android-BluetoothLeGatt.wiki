@@ -29,13 +29,13 @@ Central mode is very unstable in KitKat OS because BlueDroid’s initial impleme
 The ugly
 Error status 133 (GATT_INTERNAL_ERROR). Whenever you see this, take a deep breath, meditate, call a friend, call your support network for an early meeting, and remember you are not alone. Here are solutions to some common issues which can take days to figure out:
 
-Servers with Dual BT stacks : If your BLE Server is a Dual BT device, on the Client side try using auto-connect as false in bluetoothDevice.connectGatt API. If auto connect is needed in your application, use the bluetoothDevice.connectGatt api with the TRANSPORT_LE parameter in OS greater than or equal to M. In KitKat OS, there is no option other than scanning before connecting to the device.
-Error status 133: when you see this status (or error 128), always try adding 60~100ms delay after the last successful operation. This may save you from days of agony.
-Bluetooth 4.2 privacy : Many developers are unaware that in Bluetooth 4.2, when LE privacy is in use, the mac addresses are randomized and they maybe different from the BD_ADDR. The assumption that the mac address would always be same is not correct anymore.
-Thread issues: Do all GATT operations in the same thread, preferably the MAIN thread if you are using KitKat OS.
-Calling disconnect right before close: calling bluetoothDevice.disconnect() right before bluetoothDevice.close() is redundant and can result in issues in some devices. Try using only close() instead.
-connectGatt API has low priority: most applications add scanning side by side to make the connection faster.
-Retry retry retry: When you get an error status in the logs, its always good add retry logic for that operation. Some operations work on a second try after a delay e.g. if writing Current Time on a Server fails, adding logic to retry writing again after 60~100ms may work and may make the app more reliable.
+1. Servers with Dual BT stacks : If your BLE Server is a Dual BT device, on the Client side try using auto-connect as false in bluetoothDevice.connectGatt API. If auto connect is needed in your application, use the bluetoothDevice.connectGatt api with the TRANSPORT_LE parameter in OS greater than or equal to M. In KitKat OS, there is no option other than scanning before connecting to the device.
+2. Error status 133: when you see this status (or error 128), always try adding 60~100ms delay after the last successful operation. This may save you from days of agony.
+3. Bluetooth 4.2 privacy : Many developers are unaware that in Bluetooth 4.2, when LE privacy is in use, the mac addresses are randomized and they maybe different from the BD_ADDR. The assumption that the mac address would always be same is not correct anymore.
+4. Thread issues: Do all GATT operations in the same thread, preferably the MAIN thread if you are using KitKat OS.
+5. Calling disconnect right before close: calling bluetoothDevice.disconnect() right before bluetoothDevice.close() is redundant and can result in issues in some devices. Try using only close() instead.
+6. connectGatt API has low priority: most applications add scanning side by side to make the connection faster.
+7. Retry retry retry: When you get an error status in the logs, its always good add retry logic for that operation. Some operations work on a second try after a delay e.g. if writing Current Time on a Server fails, adding logic to retry writing again after 60~100ms may work and may make the app more reliable.
 Test Tools
 For debugging, in the Android logs, look for the “BluetoothGatt”, and “GattService” keywords for the Gatt related logs. Sometimes bt-btif logs are also helpful to understand whats happening at the Android framework layer.
 
