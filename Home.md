@@ -1,3 +1,5 @@
+https://android.jlelse.eu/lessons-for-first-time-android-bluetooth-le-developers-i-learned-the-hard-way-fee07646624
+
 Go to the profile of Hamid Mukhtar
 Hamid Mukhtar
 Senior Android Engineer @ Samsung Electronics S Health Team
